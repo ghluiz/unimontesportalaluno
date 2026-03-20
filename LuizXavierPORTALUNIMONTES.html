@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Acadêmico — Unimontes</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-deep:   #0D2B8E;
+    --blue-mid:    #1A46C4;
+    --blue-bright: #2060F0;
+    --blue-light:  #4A90E2;
+    --blue-pale:   #D6E4FF;
+    --white:       #FFFFFF;
+    --off-white:   #F4F7FF;
+    --text-dark:   #0A1A4A;
+    --text-muted:  #5A6A8A;
+    --gold:        #F5C842;
+    --gold-dark:   #C89A10;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ──────────────────────────────────────────── */
+  header {
+    background: var(--blue-deep);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 4px 24px rgba(13,43,142,.45);
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 68px;
+  }
+  .logo-wrap { display: flex; align-items: center; gap: .75rem; }
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: var(--white); border-radius: 10px;
+    display: grid; place-items: center;
+  }
+  .logo-icon svg { width: 26px; height: 26px; }
+  .logo-text { color: var(--white); }
+  .logo-text strong { font-family: 'Sora', sans-serif; font-size: 1.15rem; letter-spacing: .04em; }
+  .logo-text span { display: block; font-size: .7rem; opacity: .7; letter-spacing: .08em; text-transform: uppercase; }
+
+  nav { display: flex; gap: .25rem; }
+  nav a {
+    color: rgba(255,255,255,.75); font-size: .82rem; font-weight: 500;
+    text-decoration: none; padding: .45rem .9rem; border-radius: 6px;
+    transition: background .2s, color .2s;
+  }
+  nav a:hover { background: rgba(255,255,255,.12); color: var(--white); }
+
+  /* ── HERO ─────────────────────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 60%, var(--blue-bright) 100%);
+    position: relative; overflow: hidden;
+    padding: 5rem 2rem 6rem;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-blob {
+    position: absolute; border-radius: 50%; filter: blur(80px); opacity: .18;
+    background: var(--blue-light);
+  }
+  .hero-blob.b1 { width: 500px; height: 500px; top: -180px; right: -100px; }
+  .hero-blob.b2 { width: 350px; height: 350px; bottom: -120px; left: -80px; background: var(--gold); opacity: .10; }
+
+  .hero-content { position: relative; max-width: 700px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+    color: var(--white); border-radius: 100px;
+    font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    padding: .35rem 1rem; margin-bottom: 1.5rem;
+    backdrop-filter: blur(8px);
+  }
+  .hero-badge span { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+
+  .hero h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    letter-spacing: -.02em;
+  }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+
+  .hero p {
+    color: rgba(255,255,255,.78);
+    font-size: 1.05rem; line-height: 1.7;
+    max-width: 520px; margin: 0 auto 2.5rem;
+  }
+
+  .hero-search {
+    display: flex; max-width: 480px; margin: 0 auto;
+    background: var(--white); border-radius: 14px;
+    overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,.25);
+  }
+  .hero-search input {
+    flex: 1; border: none; outline: none;
+    padding: .85rem 1.2rem;
+    font-family: 'DM Sans', sans-serif; font-size: .95rem;
+    color: var(--text-dark); background: transparent;
+  }
+  .hero-search button {
+    background: var(--blue-bright); color: var(--white); border: none;
+    padding: .85rem 1.4rem; cursor: pointer;
+    font-family: 'Sora', sans-serif; font-weight: 600; font-size: .88rem;
+    transition: background .2s;
+  }
+  .hero-search button:hover { background: var(--blue-deep); }
+
+  /* ── QUICK STATS ──────────────────────────────────────── */
+  .stats-bar {
+    background: var(--white);
+    box-shadow: 0 4px 24px rgba(13,43,142,.08);
+  }
+  .stats-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: center; flex-wrap: wrap;
+    padding: 1.4rem 2rem; gap: 0;
+  }
+  .stat {
+    display: flex; flex-direction: column; align-items: center;
+    padding: .6rem 2.5rem;
+    border-right: 1px solid var(--blue-pale);
+  }
+  .stat:last-child { border-right: none; }
+  .stat strong {
+    font-family: 'Sora', sans-serif; font-size: 1.6rem; font-weight: 800;
+    color: var(--blue-mid);
+  }
+  .stat span { font-size: .78rem; color: var(--text-muted); margin-top: .1rem; letter-spacing: .04em; text-transform: uppercase; }
+
+  /* ── MAIN GRID ────────────────────────────────────────── */
+  main { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+
+  .section-title {
+    font-family: 'Sora', sans-serif; font-size: 1.35rem; font-weight: 700;
+    color: var(--text-dark); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: .7rem;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 2px;
+    background: linear-gradient(to right, var(--blue-pale), transparent);
+    border-radius: 2px;
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 1.6rem 1.5rem;
+    border: 1.5px solid transparent;
+    box-shadow: 0 2px 12px rgba(13,43,142,.07);
+    cursor: pointer;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--blue-mid), var(--blue-bright));
+    opacity: 0; transition: opacity .22s;
+  }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(13,43,142,.15); border-color: var(--blue-pale); }
+  .card:hover::before { opacity: 1; }
+
+  .card-icon {
+    width: 48px; height: 48px; border-radius: 13px;
+    display: grid; place-items: center;
+    font-size: 1.4rem; margin-bottom: 1.1rem;
+  }
+  .card h3 {
+    font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 700;
+    margin-bottom: .45rem; color: var(--text-dark);
+  }
+  .card p { font-size: .875rem; color: var(--text-muted); line-height: 1.6; }
+
+  .card-link {
+    display: inline-flex; align-items: center; gap: .35rem;
+    margin-top: 1rem; font-size: .8rem; font-weight: 600;
+    color: var(--blue-mid); text-decoration: none;
+    transition: gap .18s;
+  }
+  .card:hover .card-link { gap: .6rem; }
+
+  /* color variants */
+  .ci-blue   { background: #EEF3FF; }
+  .ci-teal   { background: #E6F7F4; }
+  .ci-amber  { background: #FFF8E1; }
+  .ci-rose   { background: #FFF0F3; }
+  .ci-purple { background: #F3EEFF; }
+  .ci-green  { background: #EDFAF2; }
+  .ci-sky    { background: #E5F4FF; }
+  .ci-orange { background: #FFF3EC; }
+
+  /* ── ACCORDION (expandable sections) ─────────────────── */
+  .accordion { margin-bottom: 3.5rem; }
+  .acc-item {
+    background: var(--white); border-radius: 14px;
+    border: 1.5px solid var(--blue-pale);
+    margin-bottom: .75rem;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(13,43,142,.05);
+  }
+  .acc-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 1.5rem;
+    cursor: pointer; user-select: none;
+    transition: background .18s;
+  }
+  .acc-header:hover { background: var(--off-white); }
+  .acc-header-left { display: flex; align-items: center; gap: .85rem; }
+  .acc-header-icon {
+    width: 36px; height: 36px; border-radius: 9px;
+    display: grid; place-items: center; font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .acc-header h4 {
+    font-family: 'Sora', sans-serif; font-size: .98rem; font-weight: 700;
+    color: var(--text-dark);
+  }
+  .acc-header p { font-size: .8rem; color: var(--text-muted); margin-top: .1rem; }
+  .acc-chevron {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--blue-pale); border: none; cursor: pointer;
+    display: grid; place-items: center;
+    transition: transform .28s, background .18s;
+    flex-shrink: 0;
+  }
+  .acc-chevron svg { width: 14px; height: 14px; stroke: var(--blue-mid); fill: none; stroke-width: 2.5; }
+  .acc-item.open .acc-chevron { transform: rotate(180deg); background: var(--blue-mid); }
+  .acc-item.open .acc-chevron svg { stroke: var(--white); }
+
+  .acc-body {
+    display: none;
+    padding: 0 1.5rem 1.5rem;
+    border-top: 1px solid var(--blue-pale);
+  }
+  .acc-item.open .acc-body { display: block; }
+
+  .acc-body-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;
+    padding-top: 1.2rem;
+  }
+  .acc-body-item {
+    background: var(--off-white); border-radius: 10px;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--blue-pale);
+    transition: border-color .18s;
+  }
+  .acc-body-item:hover { border-color: var(--blue-light); }
+  .acc-body-item strong {
+    font-family: 'Sora', sans-serif; font-size: .88rem; font-weight: 700;
+    color: var(--text-dark); display: block; margin-bottom: .25rem;
+  }
+  .acc-body-item span { font-size: .8rem; color: var(--text-muted); }
+
+  .info-list { padding-top: 1.2rem; display: flex; flex-direction: column; gap: .6rem; }
+  .info-row {
+    display: flex; align-items: flex-start; gap: .7rem;
+    background: var(--off-white); border-radius: 10px;
+    padding: .85rem 1.1rem; border: 1px solid var(--blue-pale);
+  }
+  .info-row-dot {
+    width: 8px; height: 8px; background: var(--blue-mid);
+    border-radius: 50%; margin-top: .35rem; flex-shrink: 0;
+  }
+  .info-row-text strong { font-size: .88rem; font-weight: 600; color: var(--text-dark); }
+  .info-row-text span { display: block; font-size: .8rem; color: var(--text-muted); margin-top: .1rem; }
+
+  /* ── EVENTS CALENDAR ──────────────────────────────────── */
+  .events-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+    margin-bottom: 3.5rem;
+  }
+  @media(max-width: 680px) { .events-row { grid-template-columns: 1fr; } }
+
+  .event-card {
+    background: var(--white); border-radius: 18px;
+    padding: 1.4rem;
+    border: 1.5px solid var(--blue-pale);
+    display: flex; gap: 1.1rem; align-items: flex-start;
+    box-shadow: 0 2px 10px rgba(13,43,142,.06);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .event-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(13,43,142,.12); }
+
+  .event-date {
+    background: var(--blue-deep); color: var(--white);
+    border-radius: 12px; padding: .5rem .9rem;
+    text-align: center; min-width: 52px; flex-shrink: 0;
+  }
+  .event-date strong { display: block; font-family: 'Sora', sans-serif; font-size: 1.5rem; font-weight: 800; line-height: 1; }
+  .event-date span { font-size: .7rem; text-transform: uppercase; opacity: .75; letter-spacing: .06em; }
+
+  .event-info h4 { font-family: 'Sora', sans-serif; font-size: .95rem; font-weight: 700; margin-bottom: .3rem; }
+  .event-info p { font-size: .82rem; color: var(--text-muted); line-height: 1.55; }
+  .event-tag {
+    display: inline-block; margin-top: .5rem;
+    font-size: .72rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+    padding: .2rem .6rem; border-radius: 100px;
+  }
+  .tag-blue { background: var(--blue-pale); color: var(--blue-mid); }
+  .tag-gold { background: #FFF8D6; color: var(--gold-dark); }
+  .tag-green { background: #EDFAF2; color: #1A8A4A; }
+  .tag-rose  { background: #FFE8EC; color: #C0264A; }
+
+  /* ── NEWS ─────────────────────────────────────────────── */
+  .news-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.25rem; margin-bottom: 3.5rem;
+  }
+  .news-card {
+    background: var(--white); border-radius: 18px;
+    overflow: hidden; border: 1.5px solid var(--blue-pale);
+    box-shadow: 0 2px 10px rgba(13,43,142,.06);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .news-card:hover { transform: translateY(-4px); box-shadow: 0 10px 32px rgba(13,43,142,.13); }
+  .news-thumb {
+    height: 140px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+  .news-body { padding: 1.2rem 1.3rem; }
+  .news-body h4 {
+    font-family: 'Sora', sans-serif; font-size: .97rem; font-weight: 700;
+    margin-bottom: .4rem; line-height: 1.4;
+  }
+  .news-body p { font-size: .83rem; color: var(--text-muted); line-height: 1.6; }
+  .news-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: .9rem;
+  }
+  .news-date { font-size: .75rem; color: var(--text-muted); }
+  .news-more {
+    font-size: .78rem; font-weight: 600; color: var(--blue-mid);
+    text-decoration: none;
+  }
+
+  /* ── FOOTER ───────────────────────────────────────────── */
+  footer {
+    background: var(--blue-deep);
+    color: rgba(255,255,255,.7);
+    padding: 3rem 2rem 2rem;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+  }
+  @media(max-width:720px) { .footer-inner { grid-template-columns: 1fr; gap: 2rem; } }
+
+  .footer-brand .logo-text strong { font-size: 1.3rem; }
+  .footer-brand .logo-text span { font-size: .72rem; }
+  .footer-about { font-size: .85rem; line-height: 1.7; margin-top: .8rem; max-width: 320px; }
+
+  .footer-col h5 {
+    font-family: 'Sora', sans-serif; font-size: .88rem; font-weight: 700;
+    color: var(--white); margin-bottom: .85rem; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .footer-col a {
+    display: block; font-size: .84rem; color: rgba(255,255,255,.6);
+    text-decoration: none; padding: .28rem 0; transition: color .18s;
+  }
+  .footer-col a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    max-width: 1200px; margin: 2.5rem auto 0;
+    padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.12);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: .8rem; flex-wrap: wrap; gap: .75rem;
+  }
+
+  /* ── RESPONSIVE ───────────────────────────────────────── */
+  @media(max-width:600px) {
+    .header-inner { padding: 0 1rem; }
+    nav { display: none; }
+    main { padding: 2rem 1rem 3rem; }
+    .cards-grid { grid-template-columns: 1fr 1fr; gap: .85rem; }
+    .stat { padding: .6rem 1.2rem; }
+    .stat strong { font-size: 1.3rem; }
+  }
+
+  /* ── ANIMATIONS ───────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content { animation: fadeUp .7s ease both; }
+  .stats-inner  { animation: fadeUp .7s .15s ease both; }
+  .card { animation: fadeUp .5s ease both; }
+  .card:nth-child(1) { animation-delay: .05s; }
+  .card:nth-child(2) { animation-delay: .10s; }
+  .card:nth-child(3) { animation-delay: .15s; }
+  .card:nth-child(4) { animation-delay: .20s; }
+  .card:nth-child(5) { animation-delay: .25s; }
+  .card:nth-child(6) { animation-delay: .30s; }
+  .card:nth-child(7) { animation-delay: .35s; }
+  .card:nth-child(8) { animation-delay: .40s; }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════════════ -->
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <div class="logo-icon">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 28C8 28 14 16 20 16C26 16 32 28 32 28" stroke="#1A46C4" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M14 22C14 22 17 16 20 16C23 16 26 22 26 22" stroke="#1A46C4" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <strong>Unimontes</strong>
+        <span>Portal Acadêmico</span>
+      </div>
+    </div>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#agenda">Agenda</a>
+      <a href="#noticias">Notícias</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ══ HERO ════════════════════════════════════════════════ -->
+<section class="hero" id="inicio">
+  <div class="hero-blob b1"></div>
+  <div class="hero-blob b2"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span></span> Bem-vindo, Ingressante!</div>
+    <h1>Seu guia completo na<br><em>Unimontes</em></h1>
+    <p>Tudo o que você precisa para começar sua jornada acadêmica: cursos, calendário, tutoriais, estágios e muito mais — tudo em um só lugar.</p>
+    <div class="hero-search">
+      <input type="text" placeholder="Buscar informação, curso, contato…" id="searchInput" onkeydown="handleSearch(event)">
+      <button onclick="doSearch()">Buscar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS ═══════════════════════════════════════════════ -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><strong>+14 mil</strong><span>Alunos</span></div>
+    <div class="stat"><strong>70+</strong><span>Cursos</span></div>
+    <div class="stat"><strong>30 anos</strong><span>De história</span></div>
+    <div class="stat"><strong>4 campi</strong><span>No norte de MG</span></div>
+    <div class="stat"><strong>100%</strong><span>Gratuita</span></div>
+  </div>
+</div>
+
+<!-- ══ MAIN ════════════════════════════════════════════════ -->
+<main>
+
+  <!-- SEÇÃO: ACESSO RÁPIDO -->
+  <h2 class="section-title">🎯 Acesso Rápido</h2>
+  <div class="cards-grid">
+
+    <div class="card" onclick="toggleSection('historia')">
+      <div class="card-icon ci-blue">🏛️</div>
+      <h3>História da Universidade</h3>
+      <p>Conheça a trajetória da Unimontes desde sua fundação até os dias atuais.</p>
+      <a class="card-link" href="#historia">Saiba mais →</a>
+    </div>
+
+    <div class="card" onclick="toggleSection('tutoriais')">
+      <div class="card-icon ci-teal">🎓</div>
+      <h3>Tutoriais para Calouros</h3>
+      <p>Guias passo a passo para matrícula, sistemas acadêmicos e vida universitária.</p>
+      <a class="card-link" href="#tutoriais">Ver tutoriais →</a>
+    </div>
+
+    <div class="card" onclick="toggleSection('agenda')">
+      <div class="card-icon ci-amber">📅</div>
+      <h3>Calendário de Eventos</h3>
+      <p>Acompanhe datas importantes, semanas acadêmicas e eventos do campus.</p>
+      <a class="card-link" href="#agenda">Ver agenda →</a>
+    </div>
+
+    <div class="card" onclick="toggleSection('noticias')">
+      <div class="card-icon ci-rose">📰</div>
+      <h3>Notícias</h3>
+      <p>Fique por dentro das novidades, editais e comunicados oficiais da universidade.</p>
+      <a class="card-link" href="#noticias">Ler notícias →</a>
+    </div>
+
+    <div class="card" onclick="toggleSection('contato')">
+      <div class="card-icon ci-purple">📞</div>
+      <h3>Contatos da Secretaria</h3>
+      <p>Telefones, e-mails e horários das secretarias de cada centro acadêmico.</p>
+      <a class="card-link" href="#contato">Ver contatos →</a>
+    </div>
+
+    <div class="card" onclick="toggleSection('cursos')">
+      <div class="card-icon ci-green">📚</div>
+      <h3>Cursos</h3>
+      <p>Explore a grade de cursos de graduação, pós-graduação e extensão disponíveis.</p>
+      <a class="card-link" href="#cursos">Explorar cursos →</a>
+    </div>
+
+    <div class="card" onclick="toggleSection('esportes')">
+      <div class="card-icon ci-sky">⚽</div>
+      <h3>Esportes</h3>
+      <p>Ligas universitárias, times oficiais, academia e atividades físicas no campus.</p>
+      <a class="card-link" href="#esportes">Ver esportes →</a>
+    </div>
+
+    <div class="card" onclick="toggleSection('estagios')">
+      <div class="card-icon ci-orange">💼</div>
+      <h3>Estágios</h3>
+      <p>Oportunidades de estágio, convênios com empresas e orientações para o mercado.</p>
+      <a class="card-link" href="#estagios">Ver estágios →</a>
+    </div>
+
+  </div>
+
+  <!-- SEÇÃO: DETALHES EXPANDÍVEIS -->
+  <div class="accordion">
+
+    <!-- História -->
+    <div class="acc-item" id="historia">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-header-left">
+          <div class="acc-header-icon ci-blue">🏛️</div>
+          <div>
+            <h4>História da Universidade</h4>
+            <p>Fundação, crescimento e identidade da Unimontes</p>
+          </div>
+        </div>
+        <button class="acc-chevron">
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="acc-body">
+        <div class="info-list">
+          <div class="info-row">
+            <div class="info-row-dot"></div>
+            <div class="info-row-text">
+              <strong>Fundação — 1994</strong>
+              <span>A Universidade Estadual de Montes Claros foi criada pela Lei Estadual nº 11.539, tornando-se a principal instituição de ensino superior do norte de Minas Gerais.</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-dot"></div>
+            <div class="info-row-text">
+              <strong>Missão</strong>
+              <span>Produzir, disseminar e aplicar o conhecimento nos diversos campos da ciência, tecnologia, arte e cultura para a promoção do desenvolvimento regional e melhoria da qualidade de vida.</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-dot"></div>
+            <div class="info-row-text">
+              <strong>Campi</strong>
+              <span>Montes Claros (campus principal), além de polos em Bocaiuva, Pirapora e Januária, atendendo toda a região norte-mineira.</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-dot"></div>
+            <div class="info-row-text">
+              <strong>Reconhecimento</strong>
+              <span>A Unimontes é avaliada com nota satisfatória pelo MEC e referência regional em pesquisa nas áreas de saúde, agrárias e ciências sociais.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tutoriais -->
+    <div class="acc-item" id="tutoriais">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-header-left">
+          <div class="acc-header-icon ci-teal">🎓</div>
+          <div>
+            <h4>Tutoriais para Calouros</h4>
+            <p>Guias essenciais para quem está começando</p>
+          </div>
+        </div>
+        <button class="acc-chevron">
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-grid">
+          <div class="acc-body-item">
+            <strong>📋 Como fazer sua matrícula</strong>
+            <span>Passo a passo para confirmar sua vaga e escolher disciplinas no início do semestre.</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>💻 Sistema SIGA</strong>
+            <span>Acesse histórico escolar, grade curricular e emissão de documentos pelo portal acadêmico.</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>🏫 Conhecendo o Campus</strong>
+            <span>Mapa, bibliotecas, cantinas, laboratórios e serviços disponíveis para estudantes.</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>🚌 Transporte Universitário</strong>
+            <span>Linhas de ônibus, horários e como solicitar o benefício de transporte gratuito.</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>🍽️ Restaurante Universitário</strong>
+            <span>Cardápio, funcionamento e como fazer o cadastro para refeições subsidiadas.</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>📖 Biblioteca</strong>
+            <span>Como fazer o cartão de leitor, empréstimo de livros e acesso a bases de dados científicas.</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>🏥 Saúde do Estudante</strong>
+            <span>Serviços de saúde, psicologia e apoio ao bem-estar oferecidos gratuitamente na universidade.</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>💰 Bolsas e Auxílios</strong>
+            <span>Programas de bolsa-permanência, PIBIC, monitoria e como se candidatar.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cursos -->
+    <div class="acc-item" id="cursos">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-header-left">
+          <div class="acc-header-icon ci-green">📚</div>
+          <div>
+            <h4>Cursos de Graduação</h4>
+            <p>Explore a oferta de cursos por área do conhecimento</p>
+          </div>
+        </div>
+        <button class="acc-chevron">
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-grid">
+          <div class="acc-body-item">
+            <strong>⚕️ Ciências da Saúde</strong>
+            <span>Medicina, Enfermagem, Odontologia, Fisioterapia, Farmácia, Nutrição e mais.</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>⚖️ Ciências Sociais Aplicadas</strong>
+            <span>Direito, Administração, Ciências Contábeis, Serviço Social, Economia.</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>🔬 Ciências Exatas</strong>
+            <span>Matemática, Física, Química, Ciência da Computação, Engenharia Ambiental.</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>🌿 Ciências Agrárias</strong>
+            <span>Agronomia, Zootecnia, Medicina Veterinária e Engenharia Florestal.</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>🎭 Artes e Humanas</strong>
+            <span>Letras, História, Pedagogia, Geografia, Filosofia, Artes Plásticas.</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>🎓 Pós-Graduação</strong>
+            <span>Mais de 20 programas de mestrado e doutorado nas principais áreas de pesquisa.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contatos -->
+    <div class="acc-item" id="contato">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-header-left">
+          <div class="acc-header-icon ci-purple">📞</div>
+          <div>
+            <h4>Contatos da Secretaria</h4>
+            <p>Telefones, e-mails e atendimento presencial</p>
+          </div>
+        </div>
+        <button class="acc-chevron">
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-grid">
+          <div class="acc-body-item">
+            <strong>🏢 Secretaria Geral</strong>
+            <span>Tel: (38) 3229-8000<br>seg–sex: 8h–18h<br>secretaria@unimontes.br</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>⚕️ CCBS — Saúde</strong>
+            <span>Tel: (38) 3229-8120<br>seg–sex: 7h–19h<br>ccbs@unimontes.br</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>⚖️ CCSA — Soc. Aplicadas</strong>
+            <span>Tel: (38) 3229-8130<br>seg–sex: 8h–18h<br>ccsa@unimontes.br</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>🔬 CCET — Exatas</strong>
+            <span>Tel: (38) 3229-8140<br>seg–sex: 8h–18h<br>ccet@unimontes.br</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>🎭 CCHL — Humanas</strong>
+            <span>Tel: (38) 3229-8150<br>seg–sex: 8h–18h<br>cchl@unimontes.br</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>📍 Endereço</strong>
+            <span>Campus Prof. Darcy Ribeiro — Av. Rui Braga, s/n, Vila Mauricéia, Montes Claros — MG</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Estágios -->
+    <div class="acc-item" id="estagios">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-header-left">
+          <div class="acc-header-icon ci-orange">💼</div>
+          <div>
+            <h4>Estágios e Oportunidades</h4>
+            <p>Convênios, banco de talentos e orientações</p>
+          </div>
+        </div>
+        <button class="acc-chevron">
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="acc-body">
+        <div class="info-list">
+          <div class="info-row">
+            <div class="info-row-dot"></div>
+            <div class="info-row-text">
+              <strong>CIEE e IF — Agentes de integração</strong>
+              <span>A Unimontes mantém convênio com o CIEE e Instituto Federal para intermediação de estágios remunerados e não-remunerados em empresas de toda a região.</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-dot"></div>
+            <div class="info-row-text">
+              <strong>Banco de Talentos</strong>
+              <span>Cadastre seu currículo no portal da PRPGI para ser indicado para oportunidades de estágio e emprego nas empresas parceiras.</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-dot"></div>
+            <div class="info-row-text">
+              <strong>Documentação necessária</strong>
+              <span>Termo de compromisso, apólice de seguro e plano de atividades — a secretaria do seu curso pode auxiliar com os formulários.</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-row-dot"></div>
+            <div class="info-row-text">
+              <strong>Estágio curricular obrigatório</strong>
+              <span>Carga horária e requisitos variam por curso. Consulte seu coordenador para saber a partir de qual semestre você pode iniciar o estágio.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Esportes -->
+    <div class="acc-item" id="esportes">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-header-left">
+          <div class="acc-header-icon ci-sky">⚽</div>
+          <div>
+            <h4>Esportes e Lazer</h4>
+            <p>Times, quadras, academia e liga universitária</p>
+          </div>
+        </div>
+        <button class="acc-chevron">
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-grid">
+          <div class="acc-body-item">
+            <strong>⚽ Times Oficiais</strong>
+            <span>Futebol masculino e feminino, vôlei, basquete e atletismo. Seleções representam a Unimontes em jogos regionais.</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>🏋️ Academia</strong>
+            <span>Academia gratuita para alunos matriculados. Horários de seg a sáb — confira com a DIVEX.</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>🏅 JEMG / JUMI</strong>
+            <span>A universidade participa dos Jogos Estudantis de Minas Gerais e dos Jogos Universitários Mineiros anualmente.</span>
+          </div>
+          <div class="acc-body-item">
+            <strong>🎾 Quadras e Instalações</strong>
+            <span>Quadras de futsal, vôlei, basquete e tênis disponíveis para uso dos alunos mediante agendamento.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SEÇÃO: AGENDA -->
+  <h2 class="section-title" id="agenda">📅 Próximos Eventos</h2>
+  <div class="events-row">
+    <div class="event-card">
+      <div class="event-date"><strong>24</strong><span>Mar</span></div>
+      <div class="event-info">
+        <h4>Semana do Calouro 2025</h4>
+        <p>Recepção oficial dos ingressantes com palestras de boas-vindas, tour pelo campus e apresentação dos centros acadêmicos.</p>
+        <span class="event-tag tag-blue">Ingressantes</span>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-date"><strong>01</strong><span>Abr</span></div>
+      <div class="event-info">
+        <h4>Prazo final — Matrícula</h4>
+        <p>Último dia para confirmação de matrícula e escolha de disciplinas optativas pelo SIGA para o 1º semestre.</p>
+        <span class="event-tag tag-rose">Importante</span>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-date"><strong>10</strong><span>Abr</span></div>
+      <div class="event-info">
+        <h4>Feira de Extensão</h4>
+        <p>Projetos de extensão abertos à comunidade. Ótima oportunidade para encontrar grupos de pesquisa e voluntariado.</p>
+        <span class="event-tag tag-green">Extensão</span>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-date"><strong>22</strong><span>Abr</span></div>
+      <div class="event-info">
+        <h4>SEMA — Semana do Meio Ambiente</h4>
+        <p>Palestras, oficinas e atividades sobre sustentabilidade, promovidas pelo Departamento de Ciências Agrárias.</p>
+        <span class="event-tag tag-gold">Evento</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEÇÃO: NOTÍCIAS -->
+  <h2 class="section-title" id="noticias">📰 Últimas Notícias</h2>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="news-thumb" style="background:#EEF3FF;">📢</div>
+      <div class="news-body">
+        <h4>Unimontes abre inscrições para programa de iniciação científica 2025</h4>
+        <p>Bolsas do PIBIC/CNPq disponíveis para alunos de todos os cursos a partir do 2º período.</p>
+        <div class="news-meta"><span class="news-date">15 mar 2025</span><a href="#" class="news-more">Leia mais →</a></div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-thumb" style="background:#EDFAF2;">🌿</div>
+      <div class="news-body">
+        <h4>Novo laboratório de biotecnologia é inaugurado no campus</h4>
+        <p>Espaço de pesquisa com equipamentos modernos reforça a área de ciências agrárias e da saúde.</p>
+        <div class="news-meta"><span class="news-date">10 mar 2025</span><a href="#" class="news-more">Leia mais →</a></div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-thumb" style="background:#FFF8E1;">🏆</div>
+      <div class="news-body">
+        <h4>Equipe de vôlei feminino sagra-se campeã nos Jogos Universitários Mineiros</h4>
+        <p>Time da Unimontes venceu a final contra UFMG e garante vaga nos jogos nacionais universitários.</p>
+        <div class="news-meta"><span class="news-date">05 mar 2025</span><a href="#" class="news-more">Leia mais →</a></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ══ FOOTER ═══════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-wrap">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 28C8 28 14 16 20 16C26 16 32 28 32 28" stroke="#1A46C4" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M14 22C14 22 17 16 20 16C23 16 26 22 26 22" stroke="#1A46C4" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <strong>Unimontes</strong>
+          <span>Portal Acadêmico do Ingressante</span>
+        </div>
+      </div>
+      <p class="footer-about">Universidade Estadual de Montes Claros — referência em ensino superior gratuito no norte de Minas Gerais há mais de 30 anos.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Links Úteis</h5>
+      <a href="#">Site Oficial</a>
+      <a href="#">SIGA — Sistema Acadêmico</a>
+      <a href="#">Biblioteca Virtual</a>
+      <a href="#">Editais e Documentos</a>
+      <a href="#">Ouvidoria</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contato</h5>
+      <a href="#">(38) 3229-8000</a>
+      <a href="#">contato@unimontes.br</a>
+      <a href="#">Av. Rui Braga, s/n<br>Vila Mauricéia — MG</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Unimontes — Portal do Ingressante</span>
+    <span>Desenvolvido para apoiar calouros na vida universitária</span>
+  </div>
+</footer>
+
+<script>
+  function toggleAcc(header) {
+    const item = header.closest('.acc-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.acc-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  function toggleSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => {
+      if (!el.classList.contains('open')) {
+        const header = el.querySelector('.acc-header');
+        if (header) toggleAcc(header);
+      }
+    }, 400);
+  }
+
+  function handleSearch(e) { if (e.key === 'Enter') doSearch(); }
+
+  function doSearch() {
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    if (!q) return;
+    const map = {
+      'história': 'historia', 'historia': 'historia',
+      'tutorial': 'tutoriais', 'calouro': 'tutoriais', 'matrícula': 'tutoriais',
+      'curso': 'cursos', 'graduação': 'cursos',
+      'contato': 'contato', 'secretaria': 'contato', 'telefone': 'contato',
+      'estágio': 'estagios', 'estagio': 'estagios', 'emprego': 'estagios',
+      'esporte': 'esportes', 'academia': 'esportes', 'futebol': 'esportes',
+    };
+    for (const [kw, id] of Object.entries(map)) {
+      if (q.includes(kw)) { toggleSection(id); return; }
+    }
+    alert('Nenhum resultado encontrado. Tente: cursos, estágio, contato, tutoriais…');
+  }
+</script>
+</body>
+</html>
